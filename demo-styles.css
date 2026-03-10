@@ -1,0 +1,96 @@
+/* Demo版本特有样式 */
+
+/* 内联Demo徽章 */
+.demo-badge-inline {
+    background: rgba(0, 108, 183, 0.15);
+    border: 1px solid rgba(0, 108, 183, 0.3);
+    color: #00a8e8;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+}
+
+.demo-icon {
+    font-size: 1.1em;
+}
+
+/* Demo提示文本 */
+.demo-note {
+    color: #00a8e8;
+    font-weight: 500;
+    line-height: 1.8;
+    margin-top: 1.5rem;
+}
+
+.demo-mark {
+    color: #00a8e8;
+    font-weight: 600;
+}
+
+/* 固定Demo徽章 */
+.demo-badge {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #006cb7 0%, #ef1d2a 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    animation: slideIn 0.5s ease-out;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.demo-badge:hover {
+    transform: scale(1.05);
+}
+
+.demo-icon {
+    font-size: 1.2rem;
+}
+
+.demo-text {
+    font-size: 0.9rem;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Demo模式下的API文档链接样式 */
+.nav-link[href*="localhost"] {
+    display: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .demo-badge {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .demo-icon {
+        font-size: 1rem;
+    }
+}

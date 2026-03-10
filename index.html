@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OphthalTox - Ophthalmic Drug Safety Monitoring Platform</title>
+    <meta name="description" content="OphthalTox: Real-time ophthalmic drug safety monitoring based on FDA FAERS data">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="demo-styles.css">
+</head>
+<body>
+    <!-- 背景光晕效果 -->
+    <div class="background-glow"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#006cb7"/>
+                            <stop offset="100%" style="stop-color:#ef1d2a"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="16" cy="16" r="14" stroke="url(#gradient)" stroke-width="2"/>
+                    <circle cx="16" cy="16" r="6" fill="url(#gradient)"/>
+                </svg>
+                <span class="logo-text">OphthalTox</span>
+            </div>
+
+            <div class="nav-actions">
+                <div class="nav-links">
+                    <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
+                    <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+                    <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
+                </div>
+
+                <!-- 语言切换器 -->
+                <div class="lang-switcher" id="langSwitcher">
+                    <span class="lang-option" data-lang="zh-CN">中文</span>
+                    <span class="lang-divider"></span>
+                    <span class="lang-option active" data-lang="en-US">EN</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 - Novix 风格居中布局 -->
+    <section class="hero">
+        <div class="hero-container">
+            <!-- Logo 和标题 - 居中对齐 -->
+            <div class="hero-center">
+                <!-- Logo 展示 -->
+                <div class="hero-logo-section">
+                    <img src="长征医院logo.jpg" alt="Changzheng Hospital Logo" class="hospital-logo">
+                </div>
+
+                <!-- Demo 标识 -->
+                <div class="demo-badge-inline">
+                    <span class="demo-icon">🎯</span>
+                    <span data-i18n="demo.badge">Demo Version - Simulated Data</span>
+                </div>
+
+                <!-- 主标题 -->
+                <h1 class="hero-title">
+                    <span class="gradient-text" data-i18n="hero.title1">Ophthalmic Drug Safety</span><br>
+                    <span data-i18n="hero.title2">Real-time Monitoring Platform</span>
+                </h1>
+
+                <!-- 副标题 - 简洁描述 -->
+                <p class="hero-description" data-i18n="hero.description">
+                    Identify ophthalmic drug safety signals based on FDA FAERS real-world data.<br>
+                    Parallel detection using PRR, ROR, BCPNN algorithms with response time &lt; 2 seconds.
+                </p>
+
+                <!-- 统计数据 - 紧凑横向排列 -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" data-i18n="hero.stat1">13M+</div>
+                        <div class="stat-label" data-i18n="hero.stat1Label">FAERS Reports</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-i18n="hero.stat2">50K+</div>
+                        <div class="stat-label" data-i18n="hero.stat2Label">Ophthalmic Patients</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value" data-i18n="hero.stat3">3</div>
+                        <div class="stat-label" data-i18n="hero.stat3Label">Algorithms</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 查询卡片 - 全宽居中 -->
+            <div class="query-section">
+                <div class="query-card">
+                    <div class="query-card-header">
+                        <h2 data-i18n="query.title">Drug Safety Query</h2>
+                        <p data-i18n="query.subtitle">Select an ophthalmic drug to view adverse reaction signals</p>
+                    </div>
+
+                    <div class="query-form">
+                        <div class="input-group">
+                            <label for="drugSelect" data-i18n="query.selectLabel">Select Drug</label>
+                            <select id="drugSelect" class="drug-select">
+                                <option value="" data-i18n="query.selectPlaceholder">Loading...</option>
+                            </select>
+                        </div>
+
+                        <button id="queryBtn" class="query-btn">
+                            <span class="btn-text" data-i18n="query.button">Analyze</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2L10 18M10 18L4 12M10 18L16 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- 加载状态 -->
+                    <div id="loadingState" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p data-i18n="query.loading">Analyzing data...</p>
+                    </div>
+
+                    <!-- 结果展示 -->
+                    <div id="resultContainer" class="result-container hidden">
+                        <!-- 动态生成结果 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性区域 -->
+    <section id="features" class="features-section">
+        <div class="features-container">
+            <h2 class="section-title" data-i18n="features.title">Core Features</h2>
+            <p class="section-subtitle" data-i18n="features.subtitle">Professional ophthalmic drug safety monitoring solution</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.1.title">Real-time Signal Detection</h3>
+                    <p data-i18n="features.1.desc">Parallel computing using PRR, ROR, BCPNN algorithms for rapid safety signal identification</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.2.title">Ophthalmic Specific Analysis</h3>
+                    <p data-i18n="features.2.desc">Only include ophthalmic patient data to improve detection accuracy and clinical relevance</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.3.title">Fast Response</h3>
+                    <p data-i18n="features.3.desc">Optimized database queries and algorithms with response time &lt; 2 seconds</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.4.title">Clinical Decision Support</h3>
+                    <p data-i18n="features.4.desc">Automatically generate clinical medication recommendations to assist safer treatment decisions</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.5.title">Comprehensive Drug Coverage</h3>
+                    <p data-i18n="features.5.desc">Support anti-VEGF, corticosteroids, NSAIDs, glaucoma drugs, and more</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="features.6.title">Detailed Risk Assessment</h3>
+                    <p data-i18n="features.6.desc">Provide confidence intervals, risk levels, and Top 5 adverse events ranking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于区域 -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="about-title" data-i18n="about.title">About OphthalTox</h2>
+                <div class="about-text">
+                    <p data-i18n="about.p1">
+                        OphthalTox-MVP is a real-time analysis system focused on ophthalmic drug adverse reaction monitoring.
+                        By analyzing over 13 million reports from the FDA Adverse Event Reporting System (FAERS),
+                        it identifies safety signals for ophthalmic drugs.
+                    </p>
+                    <p data-i18n="about.p2">
+                        This system adopts an ophthalmic-specific analysis strategy. The contingency table only includes
+                        ophthalmic patients rather than all patients, significantly improving detection accuracy.
+                        It supports various ophthalmic drugs, including anti-VEGF drugs, corticosteroids, NSAIDs,
+                        glaucoma drugs, and more.
+                    </p>
+                    <p class="demo-note" data-i18n="demo.notice">
+                        📌 Note: This is a demo version with simulated data for interface demonstration only.
+                        Full version requires backend deployment.
+                    </p>
+                </div>
+                <div class="about-warning">
+                    <strong>⚠️ <span data-i18n="about.disclaimer">Disclaimer:</span></strong>
+                    <span data-i18n="demo.warning">This system is for demonstration purposes only and cannot replace professional medical advice.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">OphthalTox</span>
+                    <span class="footer-tagline" data-i18n="footer.tagline">Ophthalmic Drug Safety Monitoring</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4 data-i18n="footer.resources">Resources</h4>
+                        <a href="https://www.fda.gov/drugs/questions-and-answers-fdas-adverse-event-reporting-system-faers" target="_blank">FAERS Data</a>
+                        <a href="https://github.com" target="_blank">Source Code</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer.relatedProjects">Related Projects</h4>
+                        <a href="#">HepatoTox-MVP</a>
+                        <a href="#">CardioTox-MVP</a>
+                        <a href="#">NeuroTox-MVP</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 OphthalTox-MVP | <span data-i18n="footer.copyright">Based on FDA FAERS Data (2004-2024)</span> | <span class="demo-mark" data-i18n="demo.footerMark">Demo Version</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
